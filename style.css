@@ -330,11 +330,35 @@ blockquote {
   color: #1b1b1b;
 }
 
-.photo {
-  border-radius: 6px;
+.name-trigger {
+  display: inline-block;
+  position: relative;
 }
 
-.photo {
-  display: block;
-  margin-bottom: 18px;
+.name-trigger:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+.name-photo {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 10px);
+  left: 0;
+  width: min(280px, 85vw);
+  max-width: none;
+  height: auto;
+  margin: 0;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px #0008;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 150ms ease, visibility 150ms ease;
+}
+
+.name-trigger:hover .name-photo,
+.name-trigger:focus-visible .name-photo {
+  opacity: 1;
+  visibility: visible;
 }
